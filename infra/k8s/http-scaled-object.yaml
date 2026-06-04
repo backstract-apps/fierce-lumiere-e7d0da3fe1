@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: fierce-lumiere-e7d0da3fe1-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-a70cd9-coll-74d7f84a0f6a4cd88562234cdbaa126e/ # e.g. /infallible-naveen-... fierce-lumiere-e7d0da3fe1/
+  scaleTargetRef:
+    name: fierce-lumiere-e7d0da3fe1-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: fierce-lumiere-e7d0da3fe1-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

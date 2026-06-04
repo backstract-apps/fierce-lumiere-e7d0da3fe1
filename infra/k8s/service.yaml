@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: fierce-lumiere-e7d0da3fe1-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: fierce-lumiere-e7d0da3fe1
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
